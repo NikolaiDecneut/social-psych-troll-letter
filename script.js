@@ -2,7 +2,7 @@
 // and the next click opens the real letter.
 
 (function () {
-  var DODGES_NEEDED = 3; // how many times the button runs away
+  var DODGES_NEEDED = 4; // how many times the button runs away
   var TRIGGER_DISTANCE = 45; // how close the cursor can get, in pixels
   var EDGE_PADDING = 24; // keep the button this far from the screen edge
 

@@ -1,4 +1,4 @@
-// The "yes" button runs away 3 times. After that it holds still,
+// The "yes" button runs away 4 times. After that it holds still,
 // and the next click opens the real letter.
 
 (function () {
@@ -19,7 +19,8 @@
   var offsetY = 0;
   var busy = false; // true while the button is mid-jump
 
-  var messages = ['too slow.', 'almost.', 'okay, okay. it will hold still now.'];
+  // One teasing message per move. Moves 1 and 2 stay quiet.
+  var messages = ['', '', 'still chasing it? so close.', 'okay, okay. it will hold still now.'];
 
   // Distance from a point to the nearest edge of a rectangle (0 if inside).
   function distanceToRect(x, y, rect) {
@@ -98,7 +99,7 @@
     }
   });
 
-  // Touch screens and keyboards: the first 3 taps make it run away.
+  // Touch screens and keyboards: the first 4 taps make it run away.
   yes.addEventListener('click', function (event) {
     if (dodges >= DODGES_NEEDED && !busy) return; // let the link open the letter
     event.preventDefault();

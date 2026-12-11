@@ -316,9 +316,35 @@ body {
   color: #5a5a5a;
 }
 
+.letter-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-6);
+  margin-top: var(--space-6);
+}
+
+.download {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: var(--space-3) var(--space-6);
+  border-radius: 6px;
+  background: var(--purple-deep);
+  color: #fff;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 160ms ease;
+}
+
+.download:hover {
+  background: var(--purple);
+}
+
 .back {
   display: inline-block;
-  margin-top: var(--space-6);
   padding: var(--space-3) 0;
   font-size: var(--text-sm);
   font-weight: 500;

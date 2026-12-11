@@ -1,0 +1,331 @@
+/* University of Washington color scheme
+   Purple #32006e and #4b2e83, gold #b7a57a, light gold #e8e3d3,
+   dark gold #85754d, spirit gold #ffc700 */
+
+:root {
+  --purple-deep: #32006e;
+  --purple: #4b2e83;
+  --gold: #b7a57a;
+  --gold-light: #e8e3d3;
+  --gold-dark: #85754d;
+  --gold-spirit: #ffc700;
+  --paper: #fbfaf6;
+  --ink: #2b2433;
+
+  --font-display: 'Encode Sans', 'Segoe UI', sans-serif;
+  --font-body: 'Source Serif 4', 'Georgia', serif;
+
+  --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+  --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+  --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+  --text-2xl: clamp(2rem, 1.2rem + 2.5vw, 3.5rem);
+
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  line-height: 1.5;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold-spirit);
+  outline-offset: 3px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- Question page ---------- */
+
+.stage {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  padding: var(--space-8) var(--space-6);
+  color: #fff;
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(75, 46, 131, 0.9) 0%, rgba(50, 0, 110, 0) 60%),
+    var(--purple-deep);
+}
+
+/* Gold bars at the top and bottom edge */
+.stage::before,
+.stage::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 10px;
+  background: var(--gold);
+}
+
+.stage::before {
+  top: 0;
+}
+
+.stage::after {
+  bottom: 0;
+}
+
+.panel {
+  width: 100%;
+  max-width: 44rem;
+  text-align: center;
+}
+
+.question {
+  margin: 0 0 var(--space-12);
+  font-size: var(--text-2xl);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.question::after {
+  content: '';
+  display: block;
+  width: 4.5rem;
+  height: 6px;
+  margin: var(--space-6) auto 0;
+  background: var(--gold-spirit);
+}
+
+.choices {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-6);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 8.5rem;
+  min-height: 3.5rem;
+  padding: var(--space-3) var(--space-8);
+  border: 3px solid transparent;
+  border-radius: 6px;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn-yes {
+  position: relative;
+  z-index: 2;
+  color: var(--purple-deep);
+  background: var(--gold-spirit);
+  border-color: var(--gold-spirit);
+  transition: transform 260ms cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  will-change: transform;
+}
+
+.btn-yes.is-caught:hover {
+  background: #ffd84d;
+  border-color: #ffd84d;
+}
+
+.btn-no {
+  color: var(--gold-light);
+  background: transparent;
+  border-color: var(--gold);
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.btn-no:hover {
+  background: var(--gold-light);
+  color: var(--purple-deep);
+}
+
+.status {
+  min-height: 1.5em;
+  margin: var(--space-8) 0 0;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--gold-light);
+}
+
+.goodbye {
+  margin: 0 0 var(--space-8);
+  font-size: var(--text-2xl);
+  font-weight: 800;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.link-btn {
+  padding: var(--space-3) var(--space-4);
+  min-height: 2.75rem;
+  border: 0;
+  background: none;
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--gold-light);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.link-btn:hover {
+  color: var(--gold-spirit);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-yes,
+  .btn-no {
+    transition: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .choices {
+    gap: var(--space-4);
+  }
+
+  .btn {
+    min-width: 7rem;
+    padding-left: var(--space-6);
+    padding-right: var(--space-6);
+  }
+}
+
+/* ---------- Letter page ---------- */
+
+.letter-page {
+  min-height: 100vh;
+  background: var(--gold-light);
+}
+
+.letter-bar {
+  background: var(--purple-deep);
+  border-bottom: 8px solid var(--gold);
+  color: #fff;
+}
+
+.letter-bar-inner {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: var(--space-6);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.letter-title {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.letter-course {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--gold-light);
+}
+
+.letter-wrap {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-4) var(--space-16);
+}
+
+.letter {
+  background: var(--paper);
+  border-top: 6px solid var(--purple);
+  border-radius: 2px;
+  padding: clamp(1.5rem, 1rem + 4vw, 4rem);
+  box-shadow: 0 1px 2px rgba(50, 0, 110, 0.08), 0 12px 32px rgba(50, 0, 110, 0.1);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.7;
+  color: var(--ink);
+}
+
+.letter p {
+  margin: 0 0 1.15em;
+}
+
+.letter .date {
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--gold-dark);
+  margin-bottom: var(--space-8);
+}
+
+.letter .salutation {
+  font-weight: 600;
+  color: var(--purple-deep);
+}
+
+.letter .signoff {
+  margin-top: var(--space-8);
+  margin-bottom: 0;
+}
+
+.letter .signature {
+  margin: 0;
+  font-weight: 600;
+  color: var(--purple-deep);
+}
+
+.letter .ai-note {
+  margin: var(--space-8) 0 0;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--gold);
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  line-height: 1.6;
+  color: #5a5a5a;
+}
+
+.back {
+  display: inline-block;
+  margin-top: var(--space-6);
+  padding: var(--space-3) 0;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--purple);
+  text-underline-offset: 4px;
+}
+
+.back:hover {
+  color: var(--purple-deep);
+}
